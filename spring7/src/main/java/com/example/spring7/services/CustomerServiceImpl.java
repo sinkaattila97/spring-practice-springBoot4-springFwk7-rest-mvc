@@ -1,0 +1,46 @@
+package com.example.spring7.services;
+
+import com.example.spring7.model.Customer;
+import org.springframework.stereotype.Service;
+
+import java.util.*;
+
+@Service
+public class CustomerServiceImpl implements CustomerService {
+
+    private Map<UUID, Customer> customerMap;
+
+    public CustomerServiceImpl() {
+       this.customerMap = new HashMap<>();
+
+        Customer customer1 = Customer.builder()
+                .id(UUID.randomUUID())
+                .customerName("John Doe")
+                .version(1)
+                .createdDate(java.time.LocalDateTime.now())
+                .updateDate(java.time.LocalDateTime.now())
+                .build();
+
+        Customer customer2 = Customer.builder()
+                .id(UUID.randomUUID())
+                .customerName("Jane Smith")
+                .version(1)
+                .createdDate(java.time.LocalDateTime.now())
+                .updateDate(java.time.LocalDateTime.now())
+                .build();
+
+        customerMap.put(customer1.getId(), customer1);
+        customerMap.put(customer2.getId(), customer2);
+
+    }
+
+    @Override
+    public List<Customer> listCustomers() {
+        return new ArrayList<>(customerMap.values());
+    }
+
+    @Override
+    public Customer getCustomerById(UUID id) {
+        return customerMap.get(id);
+    }
+}
