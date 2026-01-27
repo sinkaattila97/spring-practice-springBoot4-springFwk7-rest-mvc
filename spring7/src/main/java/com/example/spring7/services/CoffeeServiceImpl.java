@@ -90,4 +90,20 @@ public class CoffeeServiceImpl implements CoffeeService {
         coffeeMap.put(newCoffee.getId(), newCoffee);
         return newCoffee;
     }
+
+    @Override
+    public void updateCoffee(UUID id, Coffee coffee) {
+        Coffee existingCoffee = coffeeMap.get(id);
+        if (existingCoffee != null) {
+            existingCoffee.setDrinkName(coffee.getDrinkName());
+            existingCoffee.setBeansOrigin(coffee.getBeansOrigin());
+            existingCoffee.setAltitude(coffee.getAltitude());
+            existingCoffee.setRoastType(coffee.getRoastType());
+            existingCoffee.setPrice(coffee.getPrice());
+            existingCoffee.setMilkType(coffee.getMilkType());
+            existingCoffee.setModifiedAt(LocalDateTime.now());
+
+            coffeeMap.put(id, existingCoffee);
+        }
+    }
 }

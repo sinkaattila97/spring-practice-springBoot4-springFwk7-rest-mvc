@@ -79,4 +79,17 @@ public class WineServiceImpl implements WineService {
 
         return savedWine;
     }
+
+    @Override
+    public void updateWine(UUID wineId, Wine wine) {
+        Wine existing = wineMap.get(wineId);
+        existing.setName(wine.getName());
+        existing.setCountryOfOrigin(wine.getCountryOfOrigin());
+        existing.setAlcoholContent(wine.getAlcoholContent());
+        existing.setType(wine.getType());
+        existing.setPrice(wine.getPrice());
+        existing.setModifiedAt(java.time.LocalDateTime.now());
+
+        wineMap.put(wineId, existing);
+    }
 }

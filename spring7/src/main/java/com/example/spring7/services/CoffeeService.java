@@ -12,4 +12,6 @@ public interface CoffeeService {
     Coffee getCoffeeById(UUID id);
 
     Coffee saveNewCoffee(Coffee coffee);
+
+    void updateCoffee(UUID id, Coffee coffee);
 }

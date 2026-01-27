@@ -36,5 +36,11 @@ public class CoffeeController {
         return new ResponseEntity(HttpStatus.CREATED);
     }
 
+    @RequestMapping(value = "/api/v1/coffee/{id}", method = RequestMethod.PUT)
+    public ResponseEntity updateCoffeeById(@PathVariable("id") UUID id, @RequestBody Coffee coffee) {
+        coffeeService.updateCoffee(id, coffee);
+        return new ResponseEntity(HttpStatus.NO_CONTENT);
+    }
+
 
 }

@@ -36,4 +36,10 @@ public class WineController {
         return new ResponseEntity<>(HttpStatus.CREATED);
     }
 
+    @RequestMapping(value = "/api/v1/wine/{wineId}", method = RequestMethod.PUT)
+    public ResponseEntity updateWineById(@PathVariable("wineId") UUID wineId, @RequestBody Wine wine) {
+        wineService.updateWine(wineId, wine);
+        return new ResponseEntity(HttpStatus.NO_CONTENT);
+    }
+
 }

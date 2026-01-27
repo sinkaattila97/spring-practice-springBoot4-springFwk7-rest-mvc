@@ -57,4 +57,14 @@ public class CustomerServiceImpl implements CustomerService {
         customerMap.put(newCustomer.getId(), newCustomer);
         return newCustomer;
     }
+
+    @Override
+    public void updateCustomerById(UUID customerId, Customer customer) {
+        Customer existing = customerMap.get(customerId);
+
+        existing.setCustomerName(customer.getCustomerName());
+        existing.setUpdateDate(java.time.LocalDateTime.now());
+
+        customerMap.put(customerId, existing);
+    }
 }
