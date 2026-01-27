@@ -4,6 +4,7 @@ import com.example.spring7.model.Beer;
 import com.example.spring7.services.BeerService;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -18,13 +19,6 @@ import java.util.UUID;
 public class BeerController {
     private final BeerService beerService; //without @AllArgsConstructor we need to create constructor here, else error (Check in compiled class file)
 
-    //@RequestMapping(method = RequestMethod.POST)
-    @PostMapping
-    public ResponseEntity handlePost(@RequestBody Beer beer){
-        Beer savedBeer = beerService.saveNewBeer(beer);
-        return new ResponseEntity(HttpStatus.CREATED);
-    }
-
     @RequestMapping(method = RequestMethod.GET)
     public List<Beer> listBeers(){
         return beerService.listBeers();
@@ -35,10 +29,19 @@ public class BeerController {
 
         log.debug("In BeerController.getBeerById()");
 
-
-
         return beerService.getBeerById(beerId);
     }
 
+
+    //@RequestMapping(method = RequestMethod.POST)
+    @PostMapping
+    public ResponseEntity saveBeer(@RequestBody Beer beer){
+        Beer savedBeer = beerService.saveNewBeer(beer);
+
+        HttpHeaders headers = new HttpHeaders();
+        headers.add("Location", "/api/v1/beer/" + savedBeer.getId().toString());
+
+        return new ResponseEntity(HttpStatus.CREATED);
+    }
 
 }

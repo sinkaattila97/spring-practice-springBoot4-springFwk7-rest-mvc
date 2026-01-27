@@ -10,4 +10,6 @@ public interface CoffeeService {
     List<Coffee> getAllCoffees();
 
     Coffee getCoffeeById(UUID id);
+
+    Coffee saveNewCoffee(Coffee coffee);
 }

@@ -8,4 +8,6 @@ public interface WineService {
     List<Wine> listWines();
 
     Wine getWineById(java.util.UUID id);
+
+    Wine saveNewWine(Wine wine);
 }

@@ -72,4 +72,22 @@ public class CoffeeServiceImpl implements CoffeeService {
                 .findFirst()
                 .orElse(null);
     }
+
+    @Override
+    public Coffee saveNewCoffee(Coffee coffee) {
+        Coffee newCoffee = Coffee.builder()
+                .id(UUID.randomUUID())
+                .drinkName(coffee.getDrinkName())
+                .beansOrigin(coffee.getBeansOrigin())
+                .altitude(coffee.getAltitude())
+                .roastType(coffee.getRoastType())
+                .price(coffee.getPrice())
+                .milkType(coffee.getMilkType())
+                .createdAt(LocalDateTime.now())
+                .modifiedAt(null)
+                .build();
+
+        coffeeMap.put(newCoffee.getId(), newCoffee);
+        return newCoffee;
+    }
 }

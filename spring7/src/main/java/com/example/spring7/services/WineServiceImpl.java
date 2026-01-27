@@ -61,4 +61,22 @@ public class WineServiceImpl implements WineService {
     public Wine getWineById(UUID id) {
         return wineMap.get(id);
     }
+
+    @Override
+    public Wine saveNewWine(Wine wine) {
+        Wine savedWine = Wine.builder()
+                .id(UUID.randomUUID())
+                .name(wine.getName())
+                .countryOfOrigin(wine.getCountryOfOrigin())
+                .alcoholContent(wine.getAlcoholContent())
+                .type(wine.getType())
+                .price(wine.getPrice())
+                .createdAt(java.time.LocalDateTime.now())
+                .modifiedAt(java.time.LocalDateTime.now())
+                .build();
+
+        wineMap.put(savedWine.getId(), savedWine);
+
+        return savedWine;
+    }
 }
