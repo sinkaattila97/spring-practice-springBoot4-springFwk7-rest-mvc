@@ -44,4 +44,10 @@ public class BeerController {
         return new ResponseEntity(HttpStatus.CREATED);
     }
 
+    @PutMapping("{beerId}")
+    public ResponseEntity updateById(@PathVariable("beerId") UUID beerId, @RequestBody Beer beer){
+        beerService.updateBeerById(beerId, beer);
+        return new ResponseEntity(HttpStatus.NO_CONTENT);
+    }
+
 }
