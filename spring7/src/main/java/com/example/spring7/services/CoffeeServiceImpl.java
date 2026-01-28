@@ -106,4 +106,12 @@ public class CoffeeServiceImpl implements CoffeeService {
             coffeeMap.put(id, existingCoffee);
         }
     }
+
+    @Override
+    public void deleteCoffeeById(UUID id) {
+        Coffee existingCoffee = coffeeMap.get(id);
+        if (existingCoffee != null) {
+            coffeeMap.remove(id);
+        }
+    }
 }

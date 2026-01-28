@@ -92,4 +92,10 @@ public class WineServiceImpl implements WineService {
 
         wineMap.put(wineId, existing);
     }
+
+    @Override
+    public void deleteWineById(UUID wineId) {
+        Wine existing = wineMap.get(wineId);
+        wineMap.remove(existing.getId());
+    }
 }

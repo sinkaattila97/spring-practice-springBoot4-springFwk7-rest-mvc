@@ -13,4 +13,6 @@ public interface WineService {
     Wine saveNewWine(Wine wine);
 
     void updateWine(UUID wineId, Wine wine);
+
+    void deleteWineById(UUID wineId);
 }

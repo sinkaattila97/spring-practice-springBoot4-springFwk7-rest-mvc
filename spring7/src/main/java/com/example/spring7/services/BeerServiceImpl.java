@@ -105,4 +105,10 @@ public class BeerServiceImpl implements BeerService {
 
         beerMap.put(existing.getId(), existing);
     }
+
+    @Override
+    public void deleteById(UUID beerId) {
+        Beer existing = beerMap.get(beerId);
+        beerMap.remove(existing.getId());
+    }
 }

@@ -45,4 +45,10 @@ public class CustomerController {
         return new ResponseEntity(HttpStatus.NO_CONTENT);
     }
 
+    @RequestMapping(value = "/api/v1/customer/{customerId}", method = RequestMethod.DELETE)
+    public ResponseEntity deleteCustomerById(@PathVariable("customerId") UUID customerId){
+        customerService.deleteCustomerById(customerId);
+        return new ResponseEntity(HttpStatus.NO_CONTENT);
+    }
+
 }

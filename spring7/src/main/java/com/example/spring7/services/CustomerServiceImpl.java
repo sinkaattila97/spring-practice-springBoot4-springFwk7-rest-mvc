@@ -67,4 +67,10 @@ public class CustomerServiceImpl implements CustomerService {
 
         customerMap.put(customerId, existing);
     }
+
+    @Override
+    public void deleteCustomerById(UUID customerId) {
+        Customer existing = customerMap.get(customerId);
+        customerMap.remove(existing);
+    }
 }

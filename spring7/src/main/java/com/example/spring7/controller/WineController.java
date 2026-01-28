@@ -42,4 +42,10 @@ public class WineController {
         return new ResponseEntity(HttpStatus.NO_CONTENT);
     }
 
+    @RequestMapping(value = "/api/v1/wine/{wineId}", method = RequestMethod.DELETE)
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void deleteWineById(@PathVariable("wineId") UUID wineId) {
+        wineService.deleteWineById(wineId);
+    }
+
 }

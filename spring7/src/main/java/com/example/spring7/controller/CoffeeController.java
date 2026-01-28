@@ -42,5 +42,11 @@ public class CoffeeController {
         return new ResponseEntity(HttpStatus.NO_CONTENT);
     }
 
+    @RequestMapping(value = "/api/v1/coffee/{id}", method = RequestMethod.DELETE)
+    public ResponseEntity deleteCoffeeById(@PathVariable("id") UUID id) {
+        coffeeService.deleteCoffeeById(id);
+        return new ResponseEntity(HttpStatus.NO_CONTENT);
+    }
+
 
 }
