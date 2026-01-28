@@ -48,5 +48,11 @@ public class CoffeeController {
         return new ResponseEntity(HttpStatus.NO_CONTENT);
     }
 
+    @PatchMapping("/api/v1/coffee/{id}")
+    public ResponseEntity patchCoffeeById(@PathVariable("id") UUID id, @RequestBody Coffee coffee) {
+        coffeeService.patchCoffee(id, coffee);
+        return new ResponseEntity(HttpStatus.NO_CONTENT);
+    }
+
 
 }

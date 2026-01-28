@@ -111,4 +111,26 @@ public class BeerServiceImpl implements BeerService {
         Beer existing = beerMap.get(beerId);
         beerMap.remove(existing.getId());
     }
+
+    @Override
+    public void patchBeerById(UUID beerId, Beer beer) {
+        Beer existing = beerMap.get(beerId);
+
+        if(beer.getBeerName() != null){
+            existing.setBeerName(beer.getBeerName());
+        }
+        if(beer.getPrice() != null){
+            existing.setPrice(beer.getPrice());
+        }
+        if(beer.getUpc() != null){
+            existing.setUpc(beer.getUpc());
+        }
+        if(beer.getBeerStyle() != null){
+            existing.setBeerStyle(beer.getBeerStyle());
+        }
+        if(beer.getQuantityOnHand() != null){
+            existing.setQuantityOnHand(beer.getQuantityOnHand());
+        }
+        beerMap.put(existing.getId(), existing);
+    }
 }

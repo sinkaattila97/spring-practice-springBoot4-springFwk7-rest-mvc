@@ -16,4 +16,6 @@ public interface CoffeeService {
     void updateCoffee(UUID id, Coffee coffee);
 
     void deleteCoffeeById(UUID id);
+
+    void patchCoffee(UUID id, Coffee coffee);
 }

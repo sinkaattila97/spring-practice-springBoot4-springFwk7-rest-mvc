@@ -73,4 +73,15 @@ public class CustomerServiceImpl implements CustomerService {
         Customer existing = customerMap.get(customerId);
         customerMap.remove(existing);
     }
+
+    @Override
+    public void patchCustomerById(UUID customerId, Customer customer) {
+        Customer existing = customerMap.get(customerId);
+
+        if (customer.getCustomerName() != null) {
+            existing.setCustomerName(customer.getCustomerName());
+        }
+        existing.setUpdateDate(java.time.LocalDateTime.now());
+        customerMap.put(customerId, existing);
+    }
 }

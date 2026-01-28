@@ -2,6 +2,7 @@ package com.example.spring7.services;
 
 import com.example.spring7.model.Wine;
 import com.example.spring7.model.WineType;
+import org.springframework.util.StringUtils;
 import org.springframework.stereotype.Service;
 
 import java.util.*;
@@ -97,5 +98,27 @@ public class WineServiceImpl implements WineService {
     public void deleteWineById(UUID wineId) {
         Wine existing = wineMap.get(wineId);
         wineMap.remove(existing.getId());
+    }
+
+    @Override
+    public void patchWineById(UUID wineId, Wine wine) {
+        Wine existing = wineMap.get(wineId);
+        if (wine.getName() != null) {
+            existing.setName(wine.getName());
+        }
+        if (wine.getCountryOfOrigin() != null) {
+            existing.setCountryOfOrigin(wine.getCountryOfOrigin());
+        }
+        if (StringUtils.hasText(String.valueOf(wine.getAlcoholContent()))) {
+            existing.setAlcoholContent(wine.getAlcoholContent());
+        }
+        if (wine.getType() != null) {
+            existing.setType(wine.getType());
+        }
+        if (wine.getPrice() != null) {
+            existing.setPrice(wine.getPrice());
+        }
+        existing.setModifiedAt(java.time.LocalDateTime.now());
+        wineMap.put(wineId, existing);
     }
 }

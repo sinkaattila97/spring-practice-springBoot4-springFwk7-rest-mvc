@@ -48,4 +48,10 @@ public class WineController {
         wineService.deleteWineById(wineId);
     }
 
+    @PatchMapping("/api/v1/wine/{wineId}")
+    public ResponseEntity patchWineById(@PathVariable("wineId") UUID wineId, @RequestBody Wine wine) {
+        wineService.patchWineById(wineId, wine);
+        return new ResponseEntity(HttpStatus.NO_CONTENT);
+    }
+
 }

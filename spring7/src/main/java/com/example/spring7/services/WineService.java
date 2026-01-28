@@ -15,4 +15,6 @@ public interface WineService {
     void updateWine(UUID wineId, Wine wine);
 
     void deleteWineById(UUID wineId);
+
+    void patchWineById(UUID wineId, Wine wine);
 }
