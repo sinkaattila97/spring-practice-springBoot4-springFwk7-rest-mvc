@@ -2,7 +2,7 @@ package com.example.spring7.controller;
 
 import com.example.spring7.model.Wine;
 import com.example.spring7.services.WineService;
-import lombok.AllArgsConstructor;
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -12,7 +12,7 @@ import java.util.List;
 import java.util.UUID;
 
 @RestController
-@AllArgsConstructor
+@RequiredArgsConstructor
 public class WineController {
     private final WineService wineService;
 

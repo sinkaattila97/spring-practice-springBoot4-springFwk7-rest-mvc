@@ -2,7 +2,7 @@ package com.example.spring7.controller;
 
 import com.example.spring7.model.Beer;
 import com.example.spring7.services.BeerService;
-import lombok.AllArgsConstructor;
+import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
@@ -13,7 +13,7 @@ import java.util.List;
 import java.util.UUID;
 
 @Slf4j
-@AllArgsConstructor
+@RequiredArgsConstructor
 @RestController
 @RequestMapping("/api/v1/beer")
 public class BeerController {
@@ -35,13 +35,13 @@ public class BeerController {
 
     //@RequestMapping(method = RequestMethod.POST)
     @PostMapping
-    public ResponseEntity saveBeer(@RequestBody Beer beer){
+    public ResponseEntity<Beer> saveBeer(@RequestBody Beer beer){
         Beer savedBeer = beerService.saveNewBeer(beer);
 
         HttpHeaders headers = new HttpHeaders();
         headers.add("Location", "/api/v1/beer/" + savedBeer.getId().toString());
 
-        return new ResponseEntity(HttpStatus.CREATED);
+        return new ResponseEntity<>(savedBeer, headers, HttpStatus.CREATED);
     }
 
     @PutMapping("{beerId}")
